@@ -1,0 +1,26 @@
+﻿sep=;
+ID;Tipo;Requisito o control;Entrada;Salida esperada;Resultado obtenido;Estado
+F01;Funcional;RF01 página principal;GET /;200 y portada ArduLab;200 y portada renderizada;Aprobado
+F02;Funcional;RF02 catálogo;GET /cursos/ con curso publicado;Curso visible;Curso visible;Aprobado
+F03;Funcional;RF11 búsqueda;GET /cursos/?q=Primeros;Coincidencia del curso;Coincidencia visible;Aprobado
+F04;Funcional;RF03 nivel;GET /cursos/?nivel=Inicial;Solo nivel solicitado;Curso Inicial visible;Aprobado
+F05;Funcional;RF02 detalle;GET /cursos/arduino-inicial/;Descripción del curso;Descripción renderizada;Aprobado
+F06;Funcional;Manejo de recurso inexistente;GET /cursos/no-existe/;404;404;Aprobado
+F07;Funcional;RF04-RF05 lección y ejemplo;GET detalle del curso;Contenido y sketch visibles;Contenido y sketch visibles;Aprobado
+F08;Funcional;RF09 catálogo de componentes;GET /componentes/;Componente visible;LED visible;Aprobado
+F09;Funcional;RF11 búsqueda de componentes;GET /componentes/?q=Salidas;Componente de categoría coincidente;LED visible;Aprobado
+F10;Funcional;RF06 actividades;GET /actividades/;Pregunta disponible;Pregunta visible;Aprobado
+F11;Funcional;Alta de usuario;POST registro con contraseñas coincidentes y válidas;Cuenta creada y sesión iniciada;302 y cuenta creada;Aprobado
+F12;Funcional;RF14 autenticación;Credenciales válidas;Inicio de sesión exitoso;Sesión creada;Aprobado
+F13;Funcional;Panel protegido;GET /progreso/ sin sesión;Redirección al ingreso;302 a ingresar;Aprobado
+F14;Funcional;Seguimiento de avance;Intento correcto del usuario actual;Actividad y estado correctos visibles;Estado Correcta visible;Aprobado
+F15;Funcional;RF07 retroalimentación;POST respuesta correcta (0);Intento guardado y redirección;Intento guardado;Aprobado
+F16;Funcional;Validación de alternativa;POST answer=9;No guardar respuesta;0 intentos guardados;Aprobado
+F17;Funcional;Validación de tipo;POST answer=abc;No guardar respuesta;0 intentos guardados;Aprobado
+F18;Funcional;Salida segura de plantilla;Descripción con <script>alert(1)</script>;No ejecutar ni renderizar etiqueta activa;Script escapado por Django;Aprobado
+S01;Seguridad;OWASP A08 / CSRF;POST sin token CSRF con sesión;403 y ningún intento;403;Aprobado
+S02;Seguridad;OWASP A01 / administración;GET /admin/ anónimo;Acceso denegado y redirección;302 a ingreso;Aprobado
+S03;Seguridad;OWASP A01 / contenido no publicado;GET detalle de curso publicado=False;404 sin revelar el curso;404;Aprobado
+S04;Seguridad;Control de identificador;POST actividad inexistente;404 y no crear intento;404;Aprobado
+S05;Seguridad;OWASP A05 / inyección y XSS en búsqueda;GET q=' OR 1=1 -- <script>alert(1)</script>;200, tratar entrada como dato y no ejecutar;200 sin script activo;Aprobado
+S06;Seguridad;A01 / aislamiento de datos;Un usuario tiene intento, otro consulta su panel;No mostrar el intento ajeno;Intento ajeno no visible;Aprobado
